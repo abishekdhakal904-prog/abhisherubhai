@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f2f2f2;
+        }
+
+        fieldset {
+            height: 300px;
+            width: 250px;
+            border: 2px double red;
+            padding: 20px;
+        }
+
+        #name,
+        #password,
+        #submit {
+            box-sizing: border-box;
+            border-radius: 25px;
+            height: 50px;
+            width: 100%;
+            padding: 10px;
+        }
+
+        #name,
+        #password {
+            border: 2px solid yellowgreen;
+        }
+
+        #submit {
+            color: white;
+            background-color: yellowgreen;
+            border: none;
+            cursor: pointer;
+        }
+
+        #submit:hover {
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="loginForm" action="loginpage.html">
+        <fieldset>
+            <h1><u>Login Page</u></h1>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Please type your name"
+                required
+            >
+
+            <br><br>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Please type your password"
+                required
+            >
+
+            <br><br>
+
+            <input
+                type="submit"
+                id="submit"
+                value="Log in"
+            >
+        </fieldset>
+    </form>
+
+    <script>
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const password = document.getElementById("password").value;
+
+    if (password === "12345") {
+        alert("Login successful!");
+
+        // Get the URL from the form's action attribute
+        const actionURL = form.action;
+
+        // Navigate to that URL after clicking OK
+        window.location.href = actionURL;
+    } else {
+        alert("Incorrect password!");
+    }
+});
+
+    </script>
+
+</body>
+</html>
